@@ -17,6 +17,7 @@ function provider(overrides: {
     displayName: overrides.driver,
     enabled: overrides.enabled ?? true,
     installed: true,
+    auth: { status: "unknown" },
     status: overrides.status ?? "ready",
     availability: overrides.availability ?? "available",
     models: (

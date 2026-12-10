@@ -176,7 +176,6 @@ export function ExternalSessionView({ environmentId, sessionId }: ExternalSessio
           runningRunId={null}
           turnDiffSummaries={EMPTY_TURN_DIFF_SUMMARIES}
           routeThreadKey={`external:${sessionId}`}
-          onOpenTurnDiff={noop}
           onOpenThread={noop}
           onForkFromRun={asyncNoop}
           supportsConversationRollback={false}

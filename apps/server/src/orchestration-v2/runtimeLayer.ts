@@ -305,11 +305,8 @@ const layerThreadManagementProvided = ThreadManagementService.layerWithLegacyImp
 // Fork: radar adoption writes thread events like the importer above.
 const layerThreadAdoptProvided = ThreadAdoptService.layer.pipe(
   Layer.provide(
-    Layer.mergeAll(
-      layerProjectService,
-      layerThreadManagementProvided,
-      layerEventSink,
-      IdAllocator.layer,
+    Layer.mergeAll(layerThreadManagementProvided, layerEventSink, IdAllocator.layer).pipe(
+      Layer.provideMerge(layerProjectService),
     ),
   ),
 );

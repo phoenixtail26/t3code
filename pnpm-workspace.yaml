@@ -362,6 +362,8 @@ permissions:
     skills: false
   "@tanstack/virtual-file-routes":
     skills: false
+  blume:
+    skills: false
   e2e:
     skills: false
   get-tsconfig:

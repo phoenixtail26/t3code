@@ -164,6 +164,7 @@ import * as ProjectSetupScriptRunner from "../src/project/ProjectSetupScriptRunn
 import * as RepositoryIdentityResolver from "../src/project/RepositoryIdentityResolver.ts";
 import * as ThreadWorkspaceService from "../src/project/ThreadWorkspaceService.ts";
 import * as WorktreeSetupTracker from "../src/project/WorktreeSetupTracker.ts";
+import { layerUnusedForkWsRpcServices } from "../src/fork/testWsRpcServices.ts";
 import * as AcpRegistrySessions from "../src/provider/AcpRegistrySessions.ts";
 import * as AntigravityInstallation from "../src/provider/AntigravityInstallation.ts";
 import * as CodexInstallation from "../src/provider/CodexInstallation.ts";
@@ -1425,6 +1426,7 @@ const runModeBenchmark = Effect.fn("wireBench.runModeBenchmark")(function* (
         ProviderInstallationGate.layer,
         FetchHttpClient.layer,
         FeatureFlags.layerTest(),
+        layerUnusedForkWsRpcServices,
       );
 
       const layerAllServices = Layer.mergeAll(

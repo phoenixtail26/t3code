@@ -485,6 +485,8 @@ const make = Effect.fn("HearsaySpeechService.make")(function* (options: Options)
         }),
     ),
     prepareModel: dispatch("model preparation", upstream.prepareModel, () => Effect.void),
+    // Hearsay keeps its recogniser loaded on its own schedule.
+    unloadModel: route("model unload", upstream.unloadModel, () => Effect.void),
     transcribe: route("transcription", upstream.transcribe, (hearsay, pcmBytes) =>
       transcribe(hearsay, "transcription", pcmBytes),
     ),
